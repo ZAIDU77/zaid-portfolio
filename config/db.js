@@ -1,27 +1,26 @@
-
 const mysql = require("mysql2/promise");
+const fs = require("fs");
+const path = require("path");
 require("dotenv").config();
 
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 4000),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    ssl: {
+        ca: fs.readFileSync(path.join(__dirname, "tidb-ca.pem"))
+    },
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
 });
 
 async function connectDB() {
-    try {
-        const connection = await pool.getConnection();
-
-        console.log("MySQL Database Connected Successfully!");
-
-        connection.release();
-    } catch (error) {
-        console.error("Database Connection Failed:", error.message);
-    }
+    const connection = await pool.getConnection();
+    console.log("TiDB Cloud Connected Successfully!");
+    connection.release();
 }
 
 module.exports = { pool, connectDB };
