@@ -824,114 +824,51 @@ section {
         text-align: center;
     }
 }
-
-/* ================================
-   PROJECTS SECTION
-================================ */
-
-#projects {
-    padding: 80px 0;
-    background: #f8f9fc;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.section-heading > span {
-    color: #6c63ff;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.section-heading h2 {
-    font-size: 38px;
-    font-weight: 700;
-    margin-top: 10px;
-    color: #222;
-}
-
-.section-heading h2 span {
-    color: #6c63ff;
-}
-
-/* Project Card */
+/* =====================================
+   RENTINSTEAD PROJECT CARD
+===================================== */
 
 .project-card {
-    background: #fff;
-    border-radius: 15px;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 18px;
     overflow: hidden;
-    border: 1px solid #eee;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
-    transition: all 0.35s ease;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    transition: all 0.3s ease;
 }
 
 .project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 35px rgba(108, 99, 255, 0.15);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.13);
 }
-
-/* Project Image */
 
 .project-image {
     height: 220px;
-    background: linear-gradient(135deg, #17172f, #3730a3, #6c63ff);
+    background: linear-gradient(135deg, #101827, #263b5e);
     display: flex;
-    align-items: center;
     justify-content: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.project-image::before,
-.project-image::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.project-image::before {
-    width: 220px;
-    height: 220px;
-    top: -100px;
-    right: -50px;
-}
-
-.project-image::after {
-    width: 150px;
-    height: 150px;
-    bottom: -80px;
-    left: -30px;
-}
-
-.project-logo {
+    align-items: center;
     text-align: center;
-    color: #fff;
-    position: relative;
-    z-index: 1;
+    padding: 20px;
 }
 
 .project-logo h2 {
-    font-size: 32px;
+    color: #ffffff;
+    font-size: 35px;
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .project-logo h2 span {
-    color: #a5f3fc;
+    color: #00c896;
 }
 
 .project-logo p {
-    font-size: 13px;
+    color: #d5deeb;
+    font-size: 14px;
     letter-spacing: 1px;
-    margin: 0;
-    color: #e0e7ff;
 }
-
-/* Project Content */
 
 .project-content {
     padding: 25px;
@@ -940,18 +877,16 @@ section {
 .project-content h3 {
     font-size: 23px;
     font-weight: 700;
-    color: #222;
+    color: #172033;
     margin-bottom: 12px;
 }
 
 .project-content p {
-    color: #666;
+    color: #666666;
     font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 20px;
+    line-height: 1.7;
+    margin-bottom: 18px;
 }
-
-/* Technology Tags */
 
 .project-tech {
     display: flex;
@@ -961,70 +896,42 @@ section {
 }
 
 .project-tech span {
-    background: #f0efff;
-    color: #6258e8;
+    background: #eaf8f4;
+    color: #008f70;
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
 }
 
-/* Project Links */
-
-.project-links {
-    display: flex;
-    gap: 12px;
-}
-
 .project-links a {
     display: inline-block;
-    text-decoration: none;
-    background: #6c63ff;
-    color: #fff;
+    background: #00a982;
+    color: #ffffff;
     padding: 10px 22px;
-    border-radius: 6px;
+    border-radius: 7px;
+    text-decoration: none;
     font-size: 14px;
     font-weight: 600;
-    transition: all 0.3s ease;
+    transition: 0.3s ease;
 }
 
 .project-links a:hover {
-    background: #4f46e5;
-    transform: translateY(-3px);
+    background: #007f63;
+    transform: translateY(-2px);
 }
 
-/* Responsive Design */
-
-@media (max-width: 768px) {
-
-    #projects {
-        padding: 60px 0;
-    }
-
-    .section-heading h2 {
-        font-size: 30px;
-    }
-
+/* Mobile Responsive */
+@media (max-width: 576px) {
     .project-image {
-        height: 190px;
+        height: 180px;
+    }
+
+    .project-logo h2 {
+        font-size: 28px;
     }
 
     .project-content {
         padding: 20px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .section-heading h2 {
-        font-size: 26px;
-    }
-
-    .project-logo h2 {
-        font-size: 27px;
-    }
-
-    .project-content h3 {
-        font-size: 21px;
     }
 }
