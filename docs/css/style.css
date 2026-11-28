@@ -935,3 +935,59 @@ section {
         padding: 20px;
     }
 }
+
+/* =====================================
+   PROJECT SECTION - DARK THEME
+===================================== */
+
+#projects {
+    background: #080808 !important;
+}
+
+#projects .section-heading h2 {
+    color: #ffffff;
+}
+
+#projects .project-card {
+    background: #151515 !important;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+#projects .project-card:hover {
+    background: #1b1b1b !important;
+    border-color: #00c896;
+    transform: translateY(-8px);
+}
+
+#projects .project-image {
+    background: linear-gradient(135deg, #101010, #202020);
+}
+
+#projects .project-content {
+    background: #151515 !important;
+}
+
+#projects .project-content h3 {
+    color: #ffffff !important;
+}
+
+#projects .project-content p {
+    color: #bdbdbd !important;
+}
+
+#projects .project-tech span {
+    background: #123b32;
+    color: #00d6a0;
+}
+
+#projects .project-links a {
+    background: #00a982;
+    color: #ffffff;
+}
+
+#projects .project-links a:hover {
+    background: #007f63;
+}

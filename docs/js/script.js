@@ -213,7 +213,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ========================================
-    // 5. LOAD PROJECTS FROM MYSQL DATABASE
+    // 5. DISPLAY RENTINSTEAD PROJECT
     // ========================================
 
     const projectsContainer = document.getElementById(
@@ -222,179 +222,67 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (projectsContainer) {
 
-        function escapeHTML(value) {
+        projectsContainer.innerHTML = `
 
-            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            <div class="col-lg-4 col-md-6">
 
-                const entities = {
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#39;"
-                };
+                <div class="project-card h-100">
 
-                return entities[char];
-            });
-        }
+                    <div class="project-image">
 
+                        <div class="project-logo">
 
-        function getSafeUrl(value) {
+                            <h2>
+                                Rent<span>Instead</span>
+                            </h2>
 
-            try {
+                            <p>
+                                Access Instead of Ownership
+                            </p>
 
-                const url = new URL(value);
-
-                if (
-                    url.protocol === "http:" ||
-                    url.protocol === "https:"
-                ) {
-                    return escapeHTML(url.href);
-                }
-
-                return "";
-
-            } catch (error) {
-
-                return "";
-            }
-        }
-
-
-        async function loadProjects() {
-
-            try {
-
-                const response = await fetch("/api/projects");
-
-                if (!response.ok) {
-                    throw new Error("Unable to fetch projects.");
-                }
-
-                const result = await response.json();
-
-                if (!result.success || !result.projects.length) {
-
-                    projectsContainer.innerHTML = `
-                        <div class="col-12 text-center">
-                            <p>No projects available.</p>
                         </div>
-                    `;
 
-                    return;
-                }
-
-                projectsContainer.innerHTML = result.projects.map(
-                    function (project) {
-
-                        const technologies = (
-                            project.technologies || ""
-                        )
-                            .split(",")
-                            .map(function (tech) {
-
-                                return `
-                                    <span class="project-tech">
-                                        ${escapeHTML(tech.trim())}
-                                    </span>
-                                `;
-
-                            })
-                            .join("");
-
-                        const image = project.image
-                            ? escapeHTML(project.image)
-                            : "images/project-placeholder.jpg";
-
-                        const websiteUrl = getSafeUrl(project.live_url);
-
-                        const liveLink = websiteUrl
-                            ? `
-                                <a href="${websiteUrl}"
-                                   class="project-visit-btn"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-
-                                    Visit Website
-
-                                    <i class="fas fa-external-link-alt"></i>
-
-                                </a>
-                            `
-                            : `
-                                <span class="project-coming-soon">
-                                    Website Coming Soon
-                                </span>
-                            `;
-
-                        return `
-                            <div class="col-md-6 col-lg-4">
-
-                                <div class="project-card">
-
-                                    <div class="project-image">
-
-                                        <img
-                                            src="${image}"
-                                            alt="${escapeHTML(project.title)}"
-                                            loading="lazy"
-                                        >
-
-                                    </div>
-
-                                    <div class="project-info">
-
-                                        <span>
-                                            ${project.is_featured
-                                                ? "Featured Project"
-                                                : "Web Project"}
-                                        </span>
-
-                                        <h4>
-                                            ${escapeHTML(project.title)}
-                                        </h4>
-
-                                        <p>
-                                            ${escapeHTML(project.description)}
-                                        </p>
-
-                                        <div class="project-technologies">
-                                            ${technologies}
-                                        </div>
-
-                                        <div class="project-links">
-                                            ${liveLink}
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-                        `;
-
-                    }
-                ).join("");
-
-            } catch (error) {
-
-                console.error(
-                    "Projects Loading Error:",
-                    error.message
-                );
-
-                projectsContainer.innerHTML = `
-                    <div class="col-12 text-center">
-                        <p>
-                            Unable to load projects.
-                            Please try again later.
-                        </p>
                     </div>
-                `;
-            }
-        }
 
-        loadProjects();
+                    <div class="project-content">
+
+                        <h3>RentInstead</h3>
+
+                        <p>
+                            A student rental marketplace where students
+                            can rent books, laptops, cameras and bicycles
+                            instead of buying them.
+                        </p>
+
+                        <div class="project-tech">
+
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>Java</span>
+                            <span>MySQL</span>
+
+                        </div>
+
+                        <div class="project-links">
+
+                            <a
+                                href="https://github.com/ZAIDU77"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                GitHub
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
     }
 
 });
