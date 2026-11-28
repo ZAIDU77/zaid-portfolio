@@ -991,3 +991,46 @@ section {
 #projects .project-links a:hover {
     background: #007f63;
 }
+/* =====================================
+   PROJECT SECTION - LIGHT MODE
+===================================== */
+
+body.light-theme #projects {
+    background: #ffffff !important;
+}
+
+body.light-theme #projects .section-heading h2 {
+    color: #111111 !important;
+}
+
+body.light-theme #projects .project-card {
+    background: #ffffff !important;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme #projects .project-content {
+    background: #ffffff !important;
+}
+
+body.light-theme #projects .project-content h3 {
+    color: #111111 !important;
+}
+
+body.light-theme #projects .project-content p {
+    color: #555555 !important;
+}
+
+body.light-theme #projects .project-tech span {
+    background: #e5f8f2;
+    color: #008b68;
+}
+
+body.light-theme #projects .coming-soon {
+    color: #008b68;
+    background: #e5f8f2;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-block;
+}

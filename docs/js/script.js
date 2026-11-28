@@ -6,10 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ========================================
 
     const themeToggle = document.getElementById("themeToggle");
-
-    const themeIcon = themeToggle
-        ? themeToggle.querySelector("i")
-        : null;
+    const themeIcon = themeToggle ? themeToggle.querySelector("i") : null;
 
     const savedTheme = localStorage.getItem("portfolioTheme");
 
@@ -33,7 +30,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (themeToggle) {
         themeToggle.addEventListener("click", function () {
-
             document.body.classList.toggle("light-theme");
 
             const currentTheme =
@@ -42,7 +38,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     : "dark";
 
             localStorage.setItem("portfolioTheme", currentTheme);
-
             updateThemeIcon();
         });
     }
@@ -52,14 +47,10 @@ document.addEventListener("DOMContentLoaded", function () {
     // 2. ACTIVE NAVBAR LINK
     // ========================================
 
-    const navLinks = document.querySelectorAll(
-        ".navbar-nav .nav-link"
-    );
+    const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
 
     navLinks.forEach(function (link) {
-
         link.addEventListener("click", function () {
-
             navLinks.forEach(function (navLink) {
                 navLink.classList.remove("active");
             });
@@ -71,11 +62,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const sections = document.querySelectorAll("section[id]");
 
     function updateActiveNav() {
-
         let currentSection = "";
 
         sections.forEach(function (section) {
-
             const sectionTop = section.offsetTop - 150;
             const sectionBottom = sectionTop + section.offsetHeight;
 
@@ -88,12 +77,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         navLinks.forEach(function (link) {
-
             link.classList.remove("active");
 
-            if (
-                link.getAttribute("href") === "#" + currentSection
-            ) {
+            if (link.getAttribute("href") === "#" + currentSection) {
                 link.classList.add("active");
             }
         });
@@ -110,9 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const formStatus = document.getElementById("formStatus");
 
     if (contactForm) {
-
         contactForm.addEventListener("submit", async function (event) {
-
             event.preventDefault();
 
             const submitButton = contactForm.querySelector(
@@ -120,29 +104,21 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             const formData = {
-
                 name: contactForm.querySelector('[name="name"]')?.value.trim(),
-
                 email: contactForm.querySelector('[name="email"]')?.value.trim(),
-
                 subject: contactForm.querySelector('[name="subject"]')?.value.trim(),
-
                 message: contactForm.querySelector('[name="message"]')?.value.trim()
-
             };
 
             if (!formData.name || !formData.email || !formData.message) {
-
                 if (formStatus) {
                     formStatus.textContent =
                         "Please fill in all required fields.";
                 }
-
                 return;
             }
 
             try {
-
                 if (submitButton) {
                     submitButton.disabled = true;
                     submitButton.textContent = "Sending...";
@@ -153,15 +129,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 const response = await fetch("/api/contact", {
-
                     method: "POST",
-
                     headers: {
                         "Content-Type": "application/json"
                     },
-
                     body: JSON.stringify(formData)
-
                 });
 
                 const result = await response.json();
@@ -173,14 +145,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 if (formStatus) {
-                    formStatus.textContent =
-                        "Message sent successfully!";
+                    formStatus.textContent = "Message sent successfully!";
                 }
 
                 contactForm.reset();
 
             } catch (error) {
-
                 if (formStatus) {
                     formStatus.textContent =
                         "Message could not be sent. Please try again later.";
@@ -189,7 +159,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.error("Contact Form Error:", error.message);
 
             } finally {
-
                 if (submitButton) {
                     submitButton.disabled = false;
                     submitButton.textContent = "Send Message";
@@ -221,27 +190,19 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     if (projectsContainer) {
-
         projectsContainer.innerHTML = `
-
             <div class="col-lg-4 col-md-6">
 
                 <div class="project-card h-100">
 
                     <div class="project-image">
-
                         <div class="project-logo">
-
                             <h2>
                                 Rent<span>Instead</span>
                             </h2>
 
-                            <p>
-                                Access Instead of Ownership
-                            </p>
-
+                            <p>Access Instead of Ownership</p>
                         </div>
-
                     </div>
 
                     <div class="project-content">
@@ -255,33 +216,22 @@ document.addEventListener("DOMContentLoaded", function () {
                         </p>
 
                         <div class="project-tech">
-
                             <span>HTML</span>
                             <span>CSS</span>
                             <span>JavaScript</span>
                             <span>Java</span>
                             <span>MySQL</span>
-
                         </div>
 
                         <div class="project-links">
-
-                            <a
-                                href="https://github.com/ZAIDU77"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                GitHub
-                            </a>
-
+                            <span class="coming-soon">
+                                Coming Soon
+                            </span>
                         </div>
 
                     </div>
-
                 </div>
-
             </div>
-
         `;
     }
 
